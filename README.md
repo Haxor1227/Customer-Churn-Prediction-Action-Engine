@@ -99,42 +99,6 @@ Customer-Churn-Prediction-Action-Engine/
 
    * Suggests retention strategies based on customer profile
 
----
-
-## 🖥️ Running the Project
-
-### 1️⃣ Install dependencies
-
-```
-pip install -r requirements.txt
-```
-
-### 2️⃣ Train the model
-
-```
-python src/train.py
-```
-
-### 3️⃣ Run the dashboard
-
-```
-streamlit run app/app.py
-```
-
----
-
-## 📈 Sample Output
-
-* Churn Probability Score
-* Risk Level (Low / Medium / High)
-* Recommended Action:
-
-  * Offer discount
-  * Provide onboarding support
-  * Encourage long-term contract
-
----
-
 ## 🧠 Key ML Concepts Used
 
 * Supervised Learning (Classification)
@@ -150,23 +114,6 @@ streamlit run app/app.py
 * Feature mismatch between training and inference
 * Handling categorical encoding consistency
 * Designing a clean ML pipeline
-
----
-
-## 🚀 Future Improvements
-
-* Add SHAP Explainability
-* Deploy model online (AWS / Render)
-* Add batch prediction (CSV upload)
-* Improve UI with advanced visualizations
-
----
-
-## 💼 Resume Description
-
-> Developed an end-to-end customer churn prediction system using Random Forest, achieving reliable predictions and generating actionable retention strategies via a rule-based engine with an interactive Streamlit dashboard.
-
----
 
 ## 👨‍💻 Author
 
