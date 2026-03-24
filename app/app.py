@@ -1,9 +1,12 @@
-import streamlit as st
 import sys
 import os
 
 # Fix import path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from src.explain import get_shap_values
+import shap
+import matplotlib.pyplot as plt
+import streamlit as st
 
 from src.predict import predict_churn
 from src.actions import recommend_action
@@ -68,6 +71,17 @@ if st.button("🚀 Predict"):
     }
 
     prediction, probability = predict_churn(input_dict)
+
+    # ---------------- SHAP EXPLAINABILITY ----------------
+    st.subheader("🧠 Model Explanation (SHAP)")
+
+    shap_values, input_array = get_shap_values(input_dict)
+
+    plt.clf()
+
+    fig, ax = plt.subplots()
+    shap.plots.waterfall(shap_values[0, :, 1], show=False)
+    st.pyplot(fig)
 
     st.subheader("Results")
 
